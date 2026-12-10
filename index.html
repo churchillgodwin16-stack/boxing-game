@@ -64,19 +64,31 @@ function makeBoxer(team,x,z,skinColor,kitColor,gloveColor){
  const torso=new THREE.Group();torso.position.y=.22;pelvis.add(torso);
  const chest=new THREE.Mesh(new THREE.CylinderGeometry(.31,.39,.78,20),skin);chest.position.y=.48;chest.castShadow=true;torso.add(chest);
  const vest=new THREE.Mesh(new THREE.CylinderGeometry(.315,.395,.68,20,1,true),kit);vest.position.y=.49;torso.add(vest);
+ // Sculpted chest, ribcage and abdominal definition
+ for(const s of [-1,1]){sphere(torso,.205,[s*.155,.68,.265],skin,[1,.62,.48]);sphere(torso,.145,[s*.105,.22,.275],skin,[.82,.72,.42]);sphere(torso,.13,[s*.105,.04,.27],skin,[.8,.68,.4]);}
+ sphere(torso,.045,[0,.65,.31],mat(0x57392e),[.8,1,.45]);
  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.105,.13,.2,14),skin);neck.position.y=.91;torso.add(neck);
  const head=new THREE.Group();head.position.set(0,1.12,.015);torso.add(head);
  sphere(head,.225,[0,.02,0],skin,[.83,1.16,.83]);
+ // Ears, nose bridge, nostrils, eyes and brow ridge give the face readable anatomy
  sphere(head,.105,[0,-.08,.172],skin,[1,.48,.55]);
- for(let s of [-1,1]){sphere(head,.065,[s*.19,.03,0],skin,[.5,1,1]);sphere(head,.027,[s*.09,.055,.185],mat(0x211a17),[1,.55,.5])}
+ sphere(head,.038,[0,.015,.235],skin,[.72,1.45,.8]);
+ sphere(head,.018,[0,-.045,.254],mat(0x493026),[1,.7,.7]);
+ for(let s of [-1,1]){sphere(head,.065,[s*.19,.03,0],skin,[.5,1,1]);sphere(head,.027,[s*.09,.055,.185],mat(0x211a17),[1,.55,.5]);sphere(head,.047,[s*.09,.105,.18],mat(0x4a3028),[1,.45,.5]);sphere(head,.055,[s*.092,.09,.196],mat(0xd2b59a),[.7,.34,.28]);}
  const hair=sphere(head,.18,[0,.19,-.015],mat(team==='blue'?0x171513:0x211b18),[.9,.5,.9]);
+ // Hairline, jaw and ears make the head less like a smooth sphere
+ sphere(head,.12,[0,-.105,.07],skin,[.9,.55,.82]);
+ for(const s of [-1,1])sphere(head,.045,[s*.205,.005,.005],skin,[.55,1.1,.65]);
  const arms=[];
  for(let s of [-1,1]){
   const shoulder=new THREE.Group();shoulder.position.set(s*.39,.79,.015);torso.add(shoulder);
-  sphere(shoulder,.145,[0,0,0],skin,[1,1,1]);
+   sphere(shoulder,.17,[0,-.015,.015],skin,[1,.92,1]);
+  sphere(shoulder,.125,[s*.035,-.16,.015],skin,[.9,1.35,.92]);
   capsule(shoulder,[0,0,0],[s*.07,-.32,.04],.125,.105,skin);
+  sphere(shoulder,.105,[s*.06,-.28,.08],skin,[.9,1.25,.82]);
   const elbow=new THREE.Group();elbow.position.set(s*.07,-.32,.04);shoulder.add(elbow);
   capsule(elbow,[0,0,0],[0,-.24,.2],.105,.085,skin);
+  sphere(elbow,.095,[0,-.13,.105],skin,[.9,1.25,1.05]);
   const fist=new THREE.Group();fist.position.set(0,-.24,.2);elbow.add(fist);
   capsule(fist,[0,0,0],[0,-.015,.13],.09,.08,wrap);
   sphere(fist,.14,[0,-.025,.22],gloves,[.92,.82,1.22]);
@@ -90,7 +102,9 @@ function makeBoxer(team,x,z,skinColor,kitColor,gloveColor){
   const knee=new THREE.Group();knee.position.set(s*.025,-.36,.025);hip.add(knee);
   sphere(knee,.13,[0,0,0],skin);
   capsule(knee,[0,0,0],[0,-.34,.055],.125,.09,skin);
+  const calf=sphere(knee,.105,[0,-.22,.025],skin,[.92,1.45,.9]);
   const shoe=new THREE.Mesh(new THREE.BoxGeometry(.25,.13,.38),boots);shoe.position.set(0,-.37,.12);shoe.castShadow=true;knee.add(shoe);
+  sphere(knee,.13,[0,-.39,.24],boots,[1,.48,1.15]);
   legs.push({hip,knee,side:s});
  }
  const belt=new THREE.Mesh(new THREE.BoxGeometry(.36,.12,.025),trim);belt.position.set(0,.01,.37);pelvis.add(belt);
